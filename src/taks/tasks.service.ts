@@ -3,6 +3,8 @@ import { Repository } from "typeorm";
 import { Tasks } from "./Tasks";
 import { InjectRepository } from "@nestjs/typeorm";
 import { ITask } from "./types/Tasks";
+import { error } from "console";
+import { CreateTaskDTo } from "./create-task.dto";
 
 @Injectable()
 export class TaskService {
@@ -20,7 +22,15 @@ export class TaskService {
     }
 
     public async getTaskById(id: number):  Promise<Tasks | null>{  
-        return await this.repository.findOneBy({id: id});
+        return this.repository.findOneBy({id: id});
+    }
+
+    public createTask(task:CreateTaskDTo): Promise<Tasks> {
+        return this.repository.save(task);
+    }
+
+    public deleteAllTasks(){
+        return this.repository.deleteAll();
     }
     
 }

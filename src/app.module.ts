@@ -8,19 +8,29 @@ import { TasksCotroller } from './taks/tasks.controller';
 import { TasksModule } from './taks/tasks.module';
 import { TaskService } from './taks/tasks.service';
 import { Repository } from 'typeorm';
+import { ConfigModule } from '@nestjs/config';
 // import { Logger } from './Logger.service';
 
 @Module({
-  imports: [TasksModule, TypeOrmModule.forRoot({
+  imports: [TasksModule,
+    ConfigModule.forRoot({
+      isGlobal: true
+    }),
+     TypeOrmModule.forRoot({
     type: "mysql",
-    host: 'localhost',
-    port: 3306,
-    username: "root",
-    password: "1234",
-    database: "nestdb",
+    url: process.env.DB_URL,
+    host: process.env.DB_HOST,
+    port: Number(process.env.DB_PORT),
+    username: process.env.DB_USERNAME,
+    password: process.env.DB_PASSWORD,
+    database: process.env.DB_DATABASE,
     entities: [Tasks],
-    synchronize: true
+    ssl: {
+        rejectUnauthorized: false, 
+      },
+  synchronize: Boolean(process.env.DB_SYNCHRONIZE)
   })],
+  
   controllers: [AppController],
   providers: [AppService, MessageFormatter, Logger]
 })
