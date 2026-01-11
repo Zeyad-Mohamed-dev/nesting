@@ -1,9 +1,10 @@
-import { Body, Controller, Delete, Get, HttpStatus, NotFoundException, Param, Post, Res } from "@nestjs/common";
+import { Body, Controller, Delete, Get, HttpException, HttpStatus, NotFoundException, Param, Post, Res } from "@nestjs/common";
 import { TaskService } from "./tasks.service";
 import { type ITask } from "./types/Tasks";
 import express, { type Response} from 'express';
-import { CreateTaskDTo } from "./create-task.dto";
+import { CreateTaskDTo } from "./types/create-task.dto";
 import { DeleteResult } from "typeorm";
+import { Validate } from "class-validator";
 
 @Controller("tasks")
 export class TasksCotroller {
@@ -23,7 +24,7 @@ export class TasksCotroller {
             
             return task;
         }
-        return "task not found";
+        throw new NotFoundException("Task not found for the given id");
     }
 
     @Post()
@@ -37,9 +38,9 @@ export class TasksCotroller {
     @Delete()
     public async deleteAllTasks() {
         const raw: DeleteResult = await this.service.deleteAllTasks();
-        if(raw.raw.length == 0) {
+        if(raw.raw.length === 0) {
             return {message : "delete all rows done successfully", success: true};
         }
-        return "deletion went wrong";
+        throw new HttpException('Bad Request', HttpStatus.BAD_REQUEST);
     }
 }

@@ -4,7 +4,7 @@ import { Tasks } from "./Tasks";
 import { InjectRepository } from "@nestjs/typeorm";
 import { ITask } from "./types/Tasks";
 import { error } from "console";
-import { CreateTaskDTo } from "./create-task.dto";
+import { CreateTaskDTo } from "./types/create-task.dto";
 
 @Injectable()
 export class TaskService {

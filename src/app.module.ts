@@ -12,12 +12,16 @@ import { ConfigModule } from '@nestjs/config';
 // import { Logger } from './Logger.service';
 
 @Module({
-  imports: [TasksModule,
+  imports: [
+    TasksModule,
     ConfigModule.forRoot({
       isGlobal: true
     }),
-     TypeOrmModule.forRoot({
+    TypeOrmModule.forRoot({
     type: "mysql",
+    extra: {
+      connectionLimit: 2
+    },
     url: process.env.DB_URL,
     host: process.env.DB_HOST,
     port: Number(process.env.DB_PORT),

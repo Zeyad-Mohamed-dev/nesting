@@ -1,4 +1,4 @@
-import { Column, Entity, PrimaryGeneratedColumn } from "typeorm";
+import { Column, CreateDateColumn, Entity, PrimaryGeneratedColumn } from "typeorm";
 import { TaskStatus } from "./types/Tasks";
 
 @Entity()
@@ -16,6 +16,7 @@ export class Tasks {
     body: string;
     @Column({default: TaskStatus.OPEN})
     status: TaskStatus
-
+    @CreateDateColumn()
+    createdAt: Date;
 }
 
