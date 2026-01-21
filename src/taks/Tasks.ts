@@ -1,13 +1,11 @@
-import { Column, CreateDateColumn, Entity, PrimaryGeneratedColumn } from "typeorm";
+import { Column, CreateDateColumn, Entity, JoinTable, ManyToMany, ManyToOne, PrimaryGeneratedColumn } from "typeorm";
 import { TaskStatus } from "./types/Tasks";
+import { User } from "src/users/User";
 
 @Entity()
-export class Tasks {
+export class Task {
 
     @PrimaryGeneratedColumn(
-        {
-            type: "bigint"
-        }
     )
     id: number;
     @Column({nullable: false})
@@ -18,5 +16,11 @@ export class Tasks {
     status: TaskStatus
     @CreateDateColumn()
     createdAt: Date;
+    @ManyToOne(() => User, (user) => user.tasks, {nullable: false})
+    creator: User;
+    @ManyToMany(() => User, (user) => user.assignedTasks)
+    @JoinTable({ name: 'task_assignments' })
+    assignees: User[];
+    
 }
 

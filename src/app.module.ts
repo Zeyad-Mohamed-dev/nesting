@@ -3,17 +3,20 @@ import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import {MessageFormatter} from "./messageformat.service";
 import { TypeOrmModule } from '@nestjs/typeorm';
-import { Tasks } from './taks/Tasks';
+import { Task } from './taks/Tasks';
 import { TasksCotroller } from './taks/tasks.controller';
 import { TasksModule } from './taks/tasks.module';
 import { TaskService } from './taks/tasks.service';
 import { Repository } from 'typeorm';
 import { ConfigModule } from '@nestjs/config';
 // import { Logger } from './Logger.service';
+import { AuthenticationModule } from './authentication/authentication.module';
+import { UsersModule } from './users/users.module';
+import { User } from './users/User';
 
 @Module({
   imports: [
-    TasksModule,
+    
     ConfigModule.forRoot({
       isGlobal: true
     }),
@@ -28,12 +31,15 @@ import { ConfigModule } from '@nestjs/config';
     username: process.env.DB_USERNAME,
     password: process.env.DB_PASSWORD,
     database: process.env.DB_DATABASE,
-    entities: [Tasks],
+    entities: [Task, User],
     ssl: {
         rejectUnauthorized: false, 
       },
-  synchronize: Boolean(process.env.DB_SYNCHRONIZE)
-  })],
+    synchronize: Boolean(process.env.DB_SYNCHRONIZE)
+    }),
+    AuthenticationModule,
+    TasksModule,
+    UsersModule],
   
   controllers: [AppController],
   providers: [AppService, MessageFormatter, Logger]

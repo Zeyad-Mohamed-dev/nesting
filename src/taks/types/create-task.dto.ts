@@ -11,8 +11,12 @@ export class CreateTaskDTo {
     @IsNotEmpty()
     @IsString()
     body: string;
-    
+
     @IsNotEmpty()
-    @IsEnum(TaskStatus)
+    @IsEnum(TaskStatus, {
+    message: 'Status must be a valid enum value (OPEN, IN_PROGRESS, or DONE)'
+  }) 
     status: TaskStatus;
 }
+
+// export class UpdateTaskDto extends PickType(['status']) {}

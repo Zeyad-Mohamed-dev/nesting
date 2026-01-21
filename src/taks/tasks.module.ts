@@ -3,10 +3,11 @@ import { TasksCotroller } from "./tasks.controller";
 import { TaskService } from "./tasks.service";
 import { Repository } from "typeorm";
 import { TypeOrmModule } from "@nestjs/typeorm";
-import { Tasks } from "./Tasks";
+import { Task } from "./Tasks";
+import { AuthenticationModule } from "src/authentication/authentication.module";
 
 @Module({
-    imports: [TypeOrmModule.forFeature([Tasks])],
+    imports: [TypeOrmModule.forFeature([Task]), AuthenticationModule],
     providers: [TaskService],
     controllers: [TasksCotroller]
 })
